@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#f5f3ed">
 <meta name="description" content="Bíblia, hinário e informações da PIPQ - um sonho de igreja">
 <link rel="manifest" href="manifest.webmanifest">
@@ -102,13 +102,15 @@ summary{font-family:var(--fr);font-size:16px;font-weight:600}
 .song strong{font-family:var(--fr);font-weight:600}
 .vs p,.lyr{font-family:var(--fr)}.q{font-family:var(--fr);font-weight:600}
 .vs p.mk{background:rgba(213,181,120,.35)}.vs p.mk.sel{background:var(--pine-soft)}
+.fld{width:100%;box-sizing:border-box;margin:4px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+html{touch-action:pan-x pan-y}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
   <div class="brand"><img class="mark" src="icons/logo-mark.png" alt="Logo da PIPQ" width="42" height="42"><div><strong>Primeira Igreja Presbiteriana</strong><small>Queimados · RJ</small></div></div>
-  <button class="ib" id="theme" aria-label="Alternar tema claro e escuro"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></svg></button>
+  <div style="display:flex;gap:6px"><button class="ib" id="gear" aria-label="Configurações"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button><button class="ib" id="theme" aria-label="Alternar tema claro e escuro"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></svg></button></div>
 </header>
 <noscript><p style="padding:24px">Ative o JavaScript para usar o app.</p></noscript>
 <main>
@@ -167,9 +169,28 @@ summary{font-family:var(--fr);font-size:16px;font-weight:600}
   <h2>Horários</h2><div class="card hor"></div>
   <h2>Endereço</h2><div class="card"><p id="end" style="margin:0 0 10px"></p><a class="act" id="map" target="_blank" rel="noopener">Abrir no mapa</a></div>
   <h2>Contato</h2><a class="act" id="wa2" target="_blank" rel="noopener">Falar pelo WhatsApp</a><a class="act" id="tel" style="margin-top:8px"></a><a class="act yt" target="_blank" rel="noopener" style="margin-top:8px"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>Canal no YouTube</a>
+  <h2>Dízimos e ofertas</h2><div class="card"><p style="margin:0 0 4px" class="note">Chave PIX</p><strong id="pixk"></strong><p class="note" id="pixi" style="margin:4px 0 0"></p><div style="margin-top:12px"><button class="act" id="pix">Copiar chave PIX</button></div></div>
+</section>
+<section id="config" hidden>
+  <div class="eyebrow">Primeira Igreja Presbiteriana em Queimados</div>
+  <h1>Configurações</h1>
+  <h2>Aparência</h2><div class="card"><button class="chip" data-th="">Automático</button> <button class="chip" data-th="light">Claro</button> <button class="chip" data-th="dark">Escuro</button></div>
+  <h2>Tamanho da letra</h2><div class="card"><button class="chip" data-fs="-2" aria-label="Diminuir letra">A−</button> <button class="chip" data-fs="2" aria-label="Aumentar letra">A+</button> <button class="chip" id="fs0">Padrão</button><p style="margin:12px 0 0;font:calc(var(--fs,18)*1px)/1.6 Georgia,serif">Exemplo de texto de leitura.</p><p class="note" style="margin:8px 0 0">Vale para a Bíblia, o Hinário e o Estudo.</p></div>
   <h2>Aplicativo</h2><div class="card"><p class="note" id="off" style="margin:0 0 10px">Para usar sem internet, abra o site uma vez conectado. No iPhone: Compartilhar › Adicionar à Tela de Início.</p><button class="act" id="inst" hidden>Instalar no celular</button></div>
   <h2>Backup</h2><div class="card"><p class="note" style="margin:0 0 10px">Guarde seus favoritos, marcadores e preferências ao trocar de celular.</p><button class="act" id="bk">Copiar backup</button><textarea id="bkt" rows="3" style="width:100%;margin-top:8px" placeholder="Cole aqui um backup para restaurar" aria-label="Backup"></textarea><button class="act" id="bkr" style="margin-top:8px">Restaurar backup</button></div>
-  <h2>Dízimos e ofertas</h2><div class="card"><p style="margin:0 0 4px" class="note">Chave PIX</p><strong id="pixk"></strong><p class="note" id="pixi" style="margin:4px 0 0"></p><div style="margin-top:12px"><button class="act" id="pix">Copiar chave PIX</button></div></div>
+  <h2>Sobre</h2><div class="card"><p style="margin:0">Este aplicativo foi idealizado por: <strong>PV produções</strong>.</p></div>
+  <p style="text-align:center;margin:32px 0 8px"><a href="#admin" class="note" style="font-size:12px;opacity:.5">Acesso restrito</a></p>
+</section>
+<section id="admin" hidden>
+  <div class="eyebrow">Área restrita</div>
+  <h1>Administração</h1>
+  <div class="card" id="adm-off" hidden><p class="note" style="margin:0">Firebase ainda não configurado. Preencha <code>fb</code> no bloco EDITE AQUI do index.html (veja FIREBASE.md).</p></div>
+  <div class="card" id="adm-login"><input class="fld" id="adm-e" type="email" autocomplete="username" placeholder="E-mail" aria-label="E-mail"><input class="fld" id="adm-s" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha"><button class="act" id="adm-in" style="margin-top:8px">Entrar</button><p class="note" id="adm-msg" style="margin:8px 0 0"></p></div>
+  <div id="adm-ed" hidden>
+    <h2>Agenda</h2><div id="adm-agenda"></div><button class="chip" data-add="agenda">Adicionar evento</button>
+    <h2>Avisos</h2><div id="adm-avisos"></div><button class="chip" data-add="avisos">Adicionar aviso</button>
+    <button class="act" id="adm-save" style="margin-top:20px">Publicar no app</button><button class="chip" id="adm-out" style="margin-top:8px">Sair</button>
+  </div>
 </section>
 </main>
 <nav id="nav" aria-label="Navegação principal"></nav>
@@ -181,6 +202,8 @@ summary{font-family:var(--fr);font-size:16px;font-weight:600}
 const C={
   whatsapp:"552126651760",tel:"(21) 2665-1760",youtube:"https://www.youtube.com/@pipqueimados",maps:"https://maps.app.goo.gl/JsT5JFqkQQJJhv1FA",
   pix:"30.239.735/0001-33",pixcopia:"30239735000133",pixinfo:"Chave CNPJ · Itaú Unibanco S.A.",
+  fb:{apiKey:"",projectId:""}, // Firebase: veja FIREBASE.md
+
   endereco:"Av. Dr. Pedro Jorge, 95 — Parque, Queimados — RJ, 26383-060",
   horarios:[["Domingo 09:00","Culto Matutino"],["Após o culto","Escola Bíblica Dominical"],["Domingo 19:00","Culto Noturno"],["Terça 20:00","Culto de Oração"],["Quinta 20:00","Estudo Bíblico"]]
 };
@@ -245,10 +268,12 @@ async function bible(p){
   el.innerHTML='<p class="empty">Carregando…</p>';
   try{const d=await load("biblia-"+bv),t=d[bi].chapters[ch-1];store.set("pipq-last",bi+"/"+ch);
     const pv=ch>1?[bi,ch-1]:bi>0?[bi-1,CC[bi-1]]:null,nx=ch<CC[bi]?[bi,ch+1]:bi<65?[bi+1,1]:null,nv=(x,l)=>x?`<a class="chip" href="${ref(x[0],x[1])}">${l}</a>`:"<span></span>";
-    el.innerHTML=`<h2 class="rt">${BN[bi]} ${ch}</h2><div class="tools"><a class="chip" href="#biblia">Livros</a><button class="chip" data-fs="-2" aria-label="Diminuir letra">A−</button><button class="chip" data-fs="2" aria-label="Aumentar letra">A+</button><button class="chip" id="cp" hidden>Copiar versículos</button><button class="chip" id="mkb" hidden>Marcar</button></div><div class="vs">${t.map((x,k)=>`<p data-v="${k+1}"${MK[bi+"/"+ch+"/"+(k+1)]?' class="mk"':''}><sup>${k+1}</sup>${esc(x)}</p>`).join("")}</div><div class="pn">${nv(pv,"‹ Anterior")}${nv(nx,"Próximo ›")}</div>`;
-    const vs=$(".vs",el);vs.onclick=e=>{const q=e.target.closest("p");if(!q)return;q.classList.toggle("sel");$("#cp").hidden=$("#mkb").hidden=!$(".sel",vs)};
-    $("#cp").onclick=()=>{const s=$$(".sel",vs);copy(s.map(q=>q.lastChild.textContent).join(" ")+`\n${BN[bi]} ${ch}:${s.map(q=>q.dataset.v).join(",")} (${bv.toUpperCase()})`)};
-    $("#mkb").onclick=()=>{$$(".sel",vs).forEach(q=>{const k=bi+"/"+ch+"/"+q.dataset.v;if(MK[k]){delete MK[k];q.classList.remove("mk")}else{MK[k]=1;q.classList.add("mk")}q.classList.remove("sel")});store.set("pipq-mk",JSON.stringify(MK));$("#cp").hidden=$("#mkb").hidden=true;toast("Marcadores atualizados.")};
+    el.innerHTML=`<h2 class="rt">${BN[bi]} ${ch}</h2><div class="tools"><a class="chip" href="#biblia">Livros</a><button class="chip" data-fs="-2" aria-label="Diminuir letra">A−</button><button class="chip" data-fs="2" aria-label="Aumentar letra">A+</button><button class="chip" id="cp" hidden>Copiar versículos</button><button class="chip" id="wp" hidden>WhatsApp</button><button class="chip" id="mkb" hidden>Marcar</button></div><div class="vs">${t.map((x,k)=>`<p data-v="${k+1}"${MK[bi+"/"+ch+"/"+(k+1)]?' class="mk"':''}><sup>${k+1}</sup>${esc(x)}</p>`).join("")}</div><div class="pn">${nv(pv,"‹ Anterior")}${nv(nx,"Próximo ›")}</div>`;
+    const vs=$(".vs",el);vs.onclick=e=>{const q=e.target.closest("p");if(!q)return;q.classList.toggle("sel");$("#cp").hidden=$("#mkb").hidden=$("#wp").hidden=!$(".sel",vs)};
+    const vtxt=()=>{const s=$$(".sel",vs);return s.map(q=>q.lastChild.textContent).join(" ")+`\n${BN[bi]} ${ch}:${s.map(q=>q.dataset.v).join(",")} (${bv.toUpperCase()})`};
+    $("#cp").onclick=()=>copy(vtxt());
+    $("#wp").onclick=()=>open("https://wa.me/?text="+encodeURIComponent(vtxt()),"_blank","noopener");
+    $("#mkb").onclick=()=>{$$(".sel",vs).forEach(q=>{const k=bi+"/"+ch+"/"+q.dataset.v;if(MK[k]){delete MK[k];q.classList.remove("mk")}else{MK[k]=1;q.classList.add("mk")}q.classList.remove("sel")});store.set("pipq-mk",JSON.stringify(MK));$("#cp").hidden=$("#mkb").hidden=$("#wp").hidden=true;toast("Marcadores atualizados.")};
     const hl=v&&$(`.vs p[data-v="${v}"]`,el);if(hl){hl.classList.add("hl");hl.scrollIntoView({block:"center"})}
   }catch(e){fail(el)}}
 
@@ -295,15 +320,41 @@ async function study(p){
   scrollTo(0,0)}
 
 // Avisos e agenda (data/igreja.js)
-load("igreja").then(g=>{
+let G={agenda:[],avisos:[]};
+const showG=g=>{G=g;
   const av=(g.avisos||[]).map(a=>`<div class="card" style="margin-top:12px"><strong>${esc(a.titulo)}</strong><p class="note" style="margin:4px 0 0">${esc(a.texto)}${a.data?" · "+esc(a.data):""}</p></div>`).join("");
   $("#avisos").innerHTML=av?`<h2>Avisos</h2>${av}`:"";
   $("#agenda").innerHTML=(g.agenda||[]).map(e=>`<div class="row"><span>${esc(e.data)}</span><span>${esc(e.titulo)}</span></div>`).join("")||'<p class="note" style="margin:0">Nenhum evento no momento.</p>'
-}).catch(()=>{$("#agenda").innerHTML='<p class="note" style="margin:0">Agenda indisponível.</p>'});
+};
 // Backup local
 const BK=["pipq-fav","pipq-mk","pipq-fs","pipq-ver"];
 $("#bk").onclick=()=>copy(JSON.stringify(Object.fromEntries(BK.map(k=>[k,store.get(k)]))));
 $("#bkr").onclick=()=>{try{const o=JSON.parse($("#bkt").value);BK.forEach(k=>{if(typeof o[k]==="string")store.set(k,o[k])});toast("Restaurado. Recarregando…");setTimeout(()=>location.reload(),900)}catch(e){toast("Backup inválido.")}};
+
+// ===== Firebase (REST, sem SDK) e área restrita =====
+const FB=C.fb||{},fbOn=!!(FB.apiKey&&FB.projectId),FS=`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/igreja/conteudo`;
+const cached=()=>{try{return JSON.parse(store.get("pipq-igreja"))}catch(e){return null}};
+(async()=>{
+  let g=cached();
+  if(!g)try{g=await load("igreja")}catch(e){}
+  if(g)showG(g);else $("#agenda").innerHTML='<p class="note" style="margin:0">Agenda indisponível.</p>';
+  if(fbOn)try{const r=await fetch(FS+"?key="+FB.apiKey);if(r.ok){const n=JSON.parse((await r.json()).fields.json.stringValue);store.set("pipq-igreja",JSON.stringify(n));showG(n)}}catch(e){}
+})();
+let tok=null,W={agenda:[],avisos:[]};
+const ea=v=>esc(v||"").replace(/"/g,"&quot;");
+const ROW={agenda:[["data","Data e hora (ex.: Sáb 20/12 18h)"],["titulo","Evento"]],avisos:[["titulo","Título"],["texto","Texto"],["data","Data (opcional)"]]};
+function admDraw(){["agenda","avisos"].forEach(k=>{$("#adm-"+k).innerHTML=W[k].map((it,i)=>`<div class="card" style="margin-bottom:10px">${ROW[k].map(([f,ph])=>`<input class="fld" data-k="${k}" data-i="${i}" data-f="${f}" placeholder="${ph}" aria-label="${ph}" value="${ea(it[f])}">`).join("")}<button class="chip" data-del="${k}:${i}">Remover</button></div>`).join("")||'<p class="note">Nada cadastrado.</p>'})}
+function admOpen(){$("#adm-off").hidden=fbOn;$("#adm-login").hidden=!!tok||!fbOn;$("#adm-ed").hidden=!tok;if(tok){W=JSON.parse(JSON.stringify({agenda:G.agenda||[],avisos:G.avisos||[]}));admDraw()}}
+$("#adm-in").onclick=async()=>{const m=$("#adm-msg");m.textContent="Entrando…";try{const r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+FB.apiKey,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("#adm-e").value.trim(),password:$("#adm-s").value,returnSecureToken:true})});const j=await r.json();if(!r.ok)throw 0;tok=j.idToken;$("#adm-s").value="";m.textContent="";admOpen()}catch(e){m.textContent="E-mail ou senha incorretos, ou sem internet."}};
+$("#adm-out").onclick=()=>{tok=null;admOpen()};
+$("#adm-ed").oninput=e=>{const t=e.target.dataset;if(t.k)W[t.k][t.i][t.f]=e.target.value};
+$("#adm-ed").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.add){W[b.dataset.add].push({});admDraw()}if(b.dataset.del){const[k,i]=b.dataset.del.split(":");W[k].splice(+i,1);admDraw()}};
+$("#adm-save").onclick=async()=>{const g={agenda:W.agenda.filter(x=>x.data||x.titulo),avisos:W.avisos.filter(x=>x.titulo||x.texto)};try{const r=await fetch(FS+"?updateMask.fieldPaths=json",{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:JSON.stringify({fields:{json:{stringValue:JSON.stringify(g)}}})});if(r.status===401||r.status===403){tok=null;admOpen();toast(r.status===401?"Sessão expirada. Entre de novo.":"Sem permissão para publicar.");return}if(!r.ok)throw 0;store.set("pipq-igreja",JSON.stringify(g));showG(g);W=g;admDraw();toast("Publicado no app.")}catch(e){toast("Não foi possível publicar.")}};
+// Configurações
+$("#fs0").onclick=()=>{store.set("pipq-fs",18);root.style.setProperty("--fs",18)};
+["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+$("#gear").onclick=()=>{location.hash="config"};
+$$("[data-th]").forEach(b=>b.onclick=()=>{const v=b.dataset.th;if(v)root.dataset.theme=v;else delete root.dataset.theme;store.set("pipq-theme",v);meta()});
 
 // Instalação e modo offline (PWA)
 let dp;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("#inst").hidden=false});
@@ -318,7 +369,7 @@ if("serviceWorker"in navigator&&/^https?:/.test(location.protocol)){
 // Navegação por #hash (o botão voltar funciona)
 const T=[["inicio","Início","M3 11l9-8 9 8v10H3z"],["biblia","Bíblia","M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"],["hinario","Hinário","M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zm11-2a3 3 0 11-6 0 3 3 0 016 0z"],["estudo","Estudo","M12 3L2 8l10 5 10-5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"],["igreja","Igreja","M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"]];
 $("#nav").innerHTML=T.map(([id,l,p])=>`<a href="#${id}" data-id="${id}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${p}"/></svg>${l}</a>`).join("");
-function route(){const p=location.hash.slice(1).split("/").map(decodeURIComponent);let id=p[0];if(!T.some(t=>t[0]===id))id="inicio";$$("main>section").forEach(s=>s.hidden=s.id!==id);$$("#nav a").forEach(a=>a.dataset.id===id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo(0,0);if(id==="biblia")bible(p);if(id==="hinario")hymn(p);if(id==="estudo")study(p)}
+function route(){const p=location.hash.slice(1).split("/").map(decodeURIComponent);let id=p[0];if(!T.some(t=>t[0]===id)&&id!=="config"&&id!=="admin")id="inicio";$$("main>section").forEach(s=>s.hidden=s.id!==id);$$("#nav a").forEach(a=>a.dataset.id===id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo(0,0);if(id==="biblia")bible(p);if(id==="hinario")hymn(p);if(id==="estudo")study(p);if(id==="admin")admOpen()}
 addEventListener("hashchange",route);route();
 </script>
 </body>
