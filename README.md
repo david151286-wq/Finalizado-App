@@ -5,10 +5,16 @@ PWA da Primeira Igreja Presbiteriana em Queimados: Bíblia (ARA/NAA), Hinário, 
 ## Atualizações frequentes (sem mexer no código)
 - **Avisos e agenda:** edite `data/igreja.js` (há exemplos nos comentários) e publique de novo.
 - **PIX, telefone, endereço, horários:** bloco `EDITE AQUI` no `index.html` (`pix` é o que aparece na tela; `pixcopia` é o que vai para a área de transferência, só com números).
-- **Mudou `index.html`, dados, fontes ou ícones?** Aumente a versão em `sw.js` (hoje `pipq-v11`). O `data/igreja.js` não precisa: é buscado sempre que há internet.
+- **Mudou `index.html`, dados, fontes ou ícones?** Aumente a versão em `sw.js` (hoje `pipq-v13`). O `data/igreja.js` não precisa: é buscado sempre que há internet.
 
 ## Configurações e área restrita
 Engrenagem no topo: tema, instalação, backup e Sobre. Em Configurações há o link discreto "Acesso restrito" para administrar agenda e avisos pelo Firebase. Passo a passo: `FIREBASE.md`.
+
+## Uso offline
+A instalação do service worker baixa tudo de uma vez (Bíblias, hinário, estudo, fontes e ícones, cerca de 9 MB) e só ativa se todos os arquivos chegarem. Se você adicionar ou remover arquivos de `data/`, atualize as listas `SHELL` e `DATA` no `sw.js`. Em Configurações, o botão "Verificar uso offline" confere e baixa o que faltar.
+
+## Cores
+O padrão é verde (presbiteriano); em Configurações > Cor do aplicativo dá para trocar para azul. As cores ficam nas variáveis do início do CSS (`--pine`, `--h1`, `--h2`...).
 
 ## Leitura
 O zoom por pinça foi desativado; o tamanho da letra (Bíblia, Hinário, Estudo) é ajustado em Configurações. Ao selecionar versículos aparecem Copiar, WhatsApp e Marcar.

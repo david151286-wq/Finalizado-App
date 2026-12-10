@@ -1,11 +1,13 @@
 // Aumente o número da versão sempre que mudar dados, fontes, ícones ou o index.html.
-const V="pipq-v11",SHELL=["./", "index.html", "manifest.webmanifest", "icons/logo-mark.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon.png","data/igreja.js","fonts/fraunces-latin-600-normal.woff2","fonts/literata-latin-400-normal.woff2","fonts/literata-latin-400-italic.woff2","fonts/literata-latin-600-normal.woff2",       ],DATA=["data/biblia-ara.js", "data/novo-cantico.js", "data/breve.js", "data/maior.js", "data/confissao.js", "data/constituicao.js", "data/biblia-naa.js"];
+const V="pipq-v13",SHELL=["./", "index.html", "manifest.webmanifest", "icons/logo-mark.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon.png","data/igreja.js","fonts/fraunces-latin-600-normal.woff2","fonts/literata-latin-400-normal.woff2","fonts/literata-latin-400-italic.woff2","fonts/literata-latin-600-normal.woff2",       ],DATA=["data/biblia-ara.js", "data/novo-cantico.js", "data/breve.js", "data/maior.js", "data/confissao.js", "data/constituicao.js", "data/biblia-naa.js"];
 const clean=async r=>r.redirected?new Response(await r.blob(),{status:200,statusText:"OK",headers:r.headers}):r;
 const put=async(c,u)=>{try{const r=await fetch(u,{cache:"reload"});if(!r.ok)return false;await c.put(u,await clean(r));return true}catch(e){return false}};
-// Instalação rápida: só o essencial (a tela inicial, ícones e fontes). Os dados são baixados em seguida, pelo app.
-self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.allSettled(SHELL.map(u=>put(c,u)))).then(()=>self.skipWaiting()))});
+const ALL=[...SHELL,...DATA];
+// Instalação: baixa TUDO (tela, fontes, ícones, Bíblias, hinário e estudo) antes de ativar.
+// Se algo falhar, esta versão não ativa: o app antigo continua valendo e a instalação é tentada de novo na próxima abertura.
+self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(async c=>{const r=await Promise.all(ALL.map(u=>put(c,u)));if(r.includes(false))throw new Error("download incompleto")}).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener("message",e=>{if(e.data!=="cache-data")return;e.waitUntil((async()=>{const c=await caches.open(V);let ok=true;for(const u of [...SHELL,...DATA]){if(!(await c.match(u)))ok=(await put(c,u))&&ok}if(e.source)e.source.postMessage({offline:ok})})())});
+self.addEventListener("message",e=>{if(e.data!=="cache-data")return;e.waitUntil((async()=>{const c=await caches.open(V);let ok=true;for(const u of ALL){if(!(await c.match(u)))ok=(await put(c,u))&&ok}if(e.source)e.source.postMessage({offline:ok})})())});
 self.addEventListener("fetch",e=>{
   const r=e.request,u=new URL(r.url);
   if(r.method!=="GET"||u.origin!==location.origin)return;

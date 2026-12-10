@@ -12,9 +12,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>PIPQ — Primeira Igreja Presbiteriana em Queimados</title>
 <style>
-:root{color-scheme:light;--page:#f5f3ed;--surface:#fffefa;--soft:#eeeee7;--ink:#1c2430;--muted:#5b6270;--line:#e0dfd6;--pine:#143a73;--pine-soft:#dde6f4;--gold:#8f6a2f;--on-pine:#fff;--h1:#01224d;--h2:#143a73;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#0f1626;--surface:#172036;--soft:#1f2a44;--ink:#edf0e8;--muted:#aeb8cc;--line:#2d3a58;--pine:#9fc0f0;--pine-soft:#26344d;--gold:#d5b578;--on-pine:#0f1626;--h1:#12306a;--h2:#1d4a8f}}
-:root[data-theme="dark"]{color-scheme:dark;--page:#0f1626;--surface:#172036;--soft:#1f2a44;--ink:#edf0e8;--muted:#aeb8cc;--line:#2d3a58;--pine:#9fc0f0;--pine-soft:#26344d;--gold:#d5b578;--on-pine:#0f1626;--h1:#12306a;--h2:#1d4a8f}
+:root{color-scheme:light;--page:#f5f3ed;--surface:#fffefa;--soft:#eeeee7;--ink:#1c2430;--muted:#5b6270;--line:#e0dfd6;--pine:#14532d;--pine-soft:#dcebe0;--gold:#8f6a2f;--on-pine:#fff;--h1:#0b3d22;--h2:#14532d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Cor azul (opcional): claro antes das regras escuras, escuro depois */
+:root[data-cor="azul"]{--pine:#143a73;--pine-soft:#dde6f4;--h1:#01224d;--h2:#143a73}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#0d1a14;--surface:#14261d;--soft:#1b3328;--ink:#edf0e8;--muted:#a9bdb0;--line:#274436;--pine:#8fd1a5;--pine-soft:#1f3a2c;--gold:#d5b578;--on-pine:#0d1a14;--h1:#14532d;--h2:#1e6b3d}}
+:root[data-theme="dark"]{color-scheme:dark;--page:#0d1a14;--surface:#14261d;--soft:#1b3328;--ink:#edf0e8;--muted:#a9bdb0;--line:#274436;--pine:#8fd1a5;--pine-soft:#1f3a2c;--gold:#d5b578;--on-pine:#0d1a14;--h1:#14532d;--h2:#1e6b3d}
+@media(prefers-color-scheme:dark){:root[data-cor="azul"]:not([data-theme="light"]){--page:#0f1626;--surface:#172036;--soft:#1f2a44;--ink:#edf0e8;--muted:#aeb8cc;--line:#2d3a58;--pine:#9fc0f0;--pine-soft:#26344d;--gold:#d5b578;--on-pine:#0f1626;--h1:#12306a;--h2:#1d4a8f}}
+:root[data-cor="azul"][data-theme="dark"]{--page:#0f1626;--surface:#172036;--soft:#1f2a44;--ink:#edf0e8;--muted:#aeb8cc;--line:#2d3a58;--pine:#9fc0f0;--pine-soft:#26344d;--gold:#d5b578;--on-pine:#0f1626;--h1:#12306a;--h2:#1d4a8f}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -175,8 +179,9 @@ html{touch-action:pan-x pan-y}
   <div class="eyebrow">Primeira Igreja Presbiteriana em Queimados</div>
   <h1>Configurações</h1>
   <h2>Aparência</h2><div class="card"><button class="chip" data-th="">Automático</button> <button class="chip" data-th="light">Claro</button> <button class="chip" data-th="dark">Escuro</button></div>
+  <h2>Cor do aplicativo</h2><div class="card"><button class="chip" data-cc="">Verde</button> <button class="chip" data-cc="azul">Azul</button></div>
   <h2>Tamanho da letra</h2><div class="card"><button class="chip" data-fs="-2" aria-label="Diminuir letra">A−</button> <button class="chip" data-fs="2" aria-label="Aumentar letra">A+</button> <button class="chip" id="fs0">Padrão</button><p style="margin:12px 0 0;font:calc(var(--fs,18)*1px)/1.6 Georgia,serif">Exemplo de texto de leitura.</p><p class="note" style="margin:8px 0 0">Vale para a Bíblia, o Hinário e o Estudo.</p></div>
-  <h2>Aplicativo</h2><div class="card"><p class="note" id="off" style="margin:0 0 10px">Para usar sem internet, abra o site uma vez conectado. No iPhone: Compartilhar › Adicionar à Tela de Início.</p><button class="act" id="inst" hidden>Instalar no celular</button></div>
+  <h2>Aplicativo</h2><div class="card"><p class="note" id="off" style="margin:0 0 10px">Para usar sem internet, abra o site uma vez conectado. No iPhone: Compartilhar › Adicionar à Tela de Início.</p><button class="chip" id="offgo" style="margin-bottom:10px">Verificar uso offline</button><br><button class="act" id="inst" hidden>Instalar no celular</button></div>
   <h2>Backup</h2><div class="card"><p class="note" style="margin:0 0 10px">Guarde seus favoritos, marcadores e preferências ao trocar de celular.</p><button class="act" id="bk">Copiar backup</button><textarea id="bkt" rows="3" style="width:100%;margin-top:8px" placeholder="Cole aqui um backup para restaurar" aria-label="Backup"></textarea><button class="act" id="bkr" style="margin-top:8px">Restaurar backup</button></div>
   <h2>Sobre</h2><div class="card"><p style="margin:0">Este aplicativo foi idealizado por: <strong>PV produções</strong>.</p></div>
   <p style="text-align:center;margin:32px 0 8px"><a href="#admin" class="note" style="font-size:12px;opacity:.5">Acesso restrito</a></p>
@@ -219,7 +224,7 @@ let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("sh
 const root=document.documentElement,sv=store.get("pipq-theme");
 if(sv==="dark"||sv==="light")root.dataset.theme=sv;
 const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
-const meta=()=>{$('meta[name="theme-color"]').content=dark()?"#0f1626":"#f5f3ed"};
+const meta=()=>{$('meta[name="theme-color"]').content=dark()?(root.dataset.cor==="azul"?"#0f1626":"#0d1a14"):"#f5f3ed"};
 $("#theme").onclick=()=>{const t=dark()?"light":"dark";root.dataset.theme=t;store.set("pipq-theme",t);meta()};meta();
 
 // Dados da igreja
@@ -236,6 +241,7 @@ const fail=el=>el.innerHTML='<p class="empty">Não foi possível carregar os dad
 const copy=async t=>{try{await navigator.clipboard.writeText(t);toast("Copiado.")}catch(e){toast("Não foi possível copiar.")}};
 const fsz=d=>{const v=Math.min(30,Math.max(14,(+store.get("pipq-fs")||18)+d));store.set("pipq-fs",v);root.style.setProperty("--fs",v)};
 root.style.setProperty("--fs",+store.get("pipq-fs")||18);
+if(store.get("pipq-cor")==="azul")root.dataset.cor="azul";meta();
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fs]");if(b)fsz(+b.dataset.fs);const f=e.target.closest(".star");if(f)fav(f.dataset.id)});
 
 // Bíblia (ARA e NAA)
@@ -327,7 +333,7 @@ const showG=g=>{G=g;
   $("#agenda").innerHTML=(g.agenda||[]).map(e=>`<div class="row"><span>${esc(e.data)}</span><span>${esc(e.titulo)}</span></div>`).join("")||'<p class="note" style="margin:0">Nenhum evento no momento.</p>'
 };
 // Backup local
-const BK=["pipq-fav","pipq-mk","pipq-fs","pipq-ver"];
+const BK=["pipq-fav","pipq-mk","pipq-fs","pipq-ver","pipq-cor"];
 $("#bk").onclick=()=>copy(JSON.stringify(Object.fromEntries(BK.map(k=>[k,store.get(k)]))));
 $("#bkr").onclick=()=>{try{const o=JSON.parse($("#bkt").value);BK.forEach(k=>{if(typeof o[k]==="string")store.set(k,o[k])});toast("Restaurado. Recarregando…");setTimeout(()=>location.reload(),900)}catch(e){toast("Backup inválido.")}};
 
@@ -351,6 +357,7 @@ $("#adm-ed").oninput=e=>{const t=e.target.dataset;if(t.k)W[t.k][t.i][t.f]=e.targ
 $("#adm-ed").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.add){W[b.dataset.add].push({});admDraw()}if(b.dataset.del){const[k,i]=b.dataset.del.split(":");W[k].splice(+i,1);admDraw()}};
 $("#adm-save").onclick=async()=>{const g={agenda:W.agenda.filter(x=>x.data||x.titulo),avisos:W.avisos.filter(x=>x.titulo||x.texto)};try{const r=await fetch(FS+"?updateMask.fieldPaths=json",{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:JSON.stringify({fields:{json:{stringValue:JSON.stringify(g)}}})});if(r.status===401||r.status===403){tok=null;admOpen();toast(r.status===401?"Sessão expirada. Entre de novo.":"Sem permissão para publicar.");return}if(!r.ok)throw 0;store.set("pipq-igreja",JSON.stringify(g));showG(g);W=g;admDraw();toast("Publicado no app.")}catch(e){toast("Não foi possível publicar.")}};
 // Configurações
+$$("[data-cc]").forEach(b=>b.onclick=()=>{const v=b.dataset.cc;if(v)root.dataset.cor=v;else delete root.dataset.cor;store.set("pipq-cor",v);meta()});
 $("#fs0").onclick=()=>{store.set("pipq-fs",18);root.style.setProperty("--fs",18)};
 ["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
 $("#gear").onclick=()=>{location.hash="config"};
@@ -360,10 +367,16 @@ $$("[data-th]").forEach(b=>b.onclick=()=>{const v=b.dataset.th;if(v)root.dataset
 let dp;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("#inst").hidden=false});
 $("#inst").onclick=async()=>{dp.prompt();await dp.userChoice;dp=null;$("#inst").hidden=true};
 const off=$("#off"),hint="<br><small>No iPhone: Compartilhar › Adicionar à Tela de Início.</small>",st=t=>off.innerHTML=t+hint;let offDone=store.get("pipq-off")==="1";
-if(offDone)st("Pronto para uso sem internet.");
 if("serviceWorker"in navigator&&/^https?:/.test(location.protocol)){
   navigator.serviceWorker.addEventListener("message",e=>{if(!e.data||!("offline"in e.data))return;if(e.data.offline){st("Pronto para uso sem internet.");if(!offDone){store.set("pipq-off","1");offDone=1;toast("Pronto para usar offline.")}}else st("Não foi possível guardar tudo para uso offline. Abra com Wi-Fi e tente de novo.")});
-  addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>{if(!offDone)st("Baixando Bíblia e hinário para uso offline…");(r.active||navigator.serviceWorker.controller).postMessage("cache-data")}).catch(()=>st("Não foi possível ativar o modo offline neste aparelho.")))
+  const chk=async()=>{const r=await navigator.serviceWorker.ready;r.active.postMessage("cache-data")};
+  addEventListener("load",async()=>{try{
+    navigator.storage&&navigator.storage.persist&&navigator.storage.persist();
+    const reg=await navigator.serviceWorker.register("sw.js");
+    if(!navigator.serviceWorker.controller)st("Baixando Bíblia e hinário para uso offline…");
+    reg.addEventListener("updatefound",()=>{const w=reg.installing;if(w)w.addEventListener("statechange",()=>{if(w.state==="redundant")st("Não foi possível baixar tudo para uso offline (ou a atualização). Conecte-se ao Wi-Fi e abra o app de novo.")})});
+    chk()}catch(e){st("Não foi possível ativar o modo offline neste aparelho.")}});
+  $("#offgo").onclick=()=>{st("Verificando e baixando o que faltar…");chk()};
 }else st("O modo offline só funciona com o site publicado em um endereço https.");
 
 // Navegação por #hash (o botão voltar funciona)
