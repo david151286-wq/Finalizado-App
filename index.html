@@ -122,6 +122,18 @@ body.sh main{padding-bottom:250px}body.sh #toast{bottom:250px}
 #cmp{position:fixed;z-index:30;inset:0;background:var(--page);overflow:auto}.cbox{max-width:480px;margin:0 auto;padding:16px 16px 40px}
 .fld{width:100%;box-sizing:border-box;margin:4px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
 html{touch-action:pan-x pan-y}
+/* Acabamento: profundidade, movimento suave e foco visível */
+.card{box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 22px rgba(0,0,0,.06)}
+.act,.chip,.srow button,nav a,.row,.res{transition:transform .12s ease,background-color .2s ease,color .2s ease,box-shadow .2s ease}
+.act:active,.chip:active,.srow button:active{transform:scale(.97)}
+main section:not([hidden]){animation:fadeUp .3s ease both}
+#sheet:not([hidden]){animation:slideUp .24s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes slideUp{from{transform:translate(-50%,100%)}to{transform:translate(-50%,0)}}
+nav a[aria-current]{position:relative}nav a[aria-current]::before{content:"";position:absolute;top:-6px;width:28px;height:3px;border-radius:0 0 3px 3px;background:var(--pine)}
+:focus-visible{outline:2px solid var(--pine);outline-offset:2px;border-radius:6px}
+#vdia .card{margin-top:12px}a.vd{display:block;color:inherit;text-decoration:none;border-left:4px solid var(--gold)}.vd p{margin:6px 0 8px;font:italic calc(var(--fs,18)*1px)/1.55 Georgia,serif}.vd small{color:var(--muted);font-weight:600}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -137,6 +149,7 @@ html{touch-action:pan-x pan-y}
   <h1>Bem-vindo à PIPQ</h1>
   <p class="lead">Leia, cante e cresça na graça de Deus conosco.</p>
   <div class="hero"><h2>Nossos cultos</h2><div class="hor"></div></div>
+  <div id="vdia"></div>
   <div id="avisos"></div>
   <div class="grid">
     <a class="act" href="#biblia"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Bíblia</a>
@@ -372,6 +385,9 @@ $("#adm-out").onclick=()=>{tok=null;admOpen()};
 $("#adm-ed").oninput=e=>{const t=e.target.dataset;if(t.k)W[t.k][t.i][t.f]=e.target.value};
 $("#adm-ed").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.add){W[b.dataset.add].push({});admDraw()}if(b.dataset.del){const[k,i]=b.dataset.del.split(":");W[k].splice(+i,1);admDraw()}};
 $("#adm-save").onclick=async()=>{const g={agenda:W.agenda.filter(x=>x.data||x.titulo),avisos:W.avisos.filter(x=>x.titulo||x.texto)};try{const r=await fetch(FS+"?updateMask.fieldPaths=json",{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:JSON.stringify({fields:{json:{stringValue:JSON.stringify(g)}}})});if(r.status===401||r.status===403){tok=null;admOpen();toast(r.status===401?"Sessão expirada. Entre de novo.":"Sem permissão para publicar.");return}if(!r.ok)throw 0;store.set("pipq-igreja",JSON.stringify(g));showG(g);W=g;admDraw();toast("Publicado no app.")}catch(e){toast("Não foi possível publicar.")}};
+// Versículo do dia (ARA), carregado depois da abertura para não pesar
+const VD=[[18,23,1],[18,119,105],[19,3,5],[22,41,10],[23,29,11],[39,11,28],[42,3,16],[44,8,28],[49,4,13],[5,1,9],[18,46,1],[19,16,3],[22,40,31],[39,6,33],[42,14,6],[44,12,2],[45,10,13],[47,6,9],[48,2,8],[49,4,6],[50,3,23],[57,11,1],[58,1,5],[59,5,7],[61,1,9],[18,37,5]];
+setTimeout(async()=>{try{const n=Math.floor(Date.now()/864e5),[b,c,v]=VD[n%VD.length],t=(await load("biblia-ara"))[b].chapters[c-1][v-1];$("#vdia").innerHTML=`<a class="card vd" href="#biblia/${b}/${c}/${v}"><span class="eyebrow">Versículo do dia</span><p>${esc(t)}</p><small>${BN[b]} ${c}:${v}</small></a>`}catch(e){}},1500);
 // Configurações
 $$("[data-cc]").forEach(b=>b.onclick=()=>{const v=b.dataset.cc;if(v)root.dataset.cor=v;else delete root.dataset.cor;store.set("pipq-cor",v);meta()});
 $("#fs0").onclick=()=>{store.set("pipq-fs",18);root.style.setProperty("--fs",18)};

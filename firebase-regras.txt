@@ -3,7 +3,8 @@ service cloud.firestore {
   match /databases/{database}/documents {
     match /igreja/conteudo {
       allow read: if true;
-      allow write: if request.auth != null && request.auth.uid == "COLE_AQUI_O_UID_DO_ADMINISTRADOR";
+      // Um administrador: troque pelo UID. Vários: ["UID1","UID2"]
+      allow write: if request.auth != null && request.auth.uid in ["COLE_AQUI_O_UID_DO_ADMINISTRADOR"];
     }
   }
 }
