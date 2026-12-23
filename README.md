@@ -5,7 +5,7 @@ PWA da Primeira Igreja Presbiteriana em Queimados: Bíblia (ARA/NAA), Hinário, 
 ## Atualizações frequentes (sem mexer no código)
 - **Avisos e agenda:** edite `data/igreja.js` (há exemplos nos comentários) e publique de novo.
 - **PIX, telefone, endereço, horários:** bloco `EDITE AQUI` no `index.html` (`pix` é o que aparece na tela; `pixcopia` é o que vai para a área de transferência, só com números).
-- **Mudou `index.html`, dados, fontes ou ícones?** Aumente a versão em `sw.js` (hoje `pipq-v17`). O `data/igreja.js` não precisa: é buscado sempre que há internet.
+- **Mudou `index.html`, dados, fontes ou ícones?** Aumente a versão em `sw.js` (hoje `pipq-v19`). O `data/igreja.js` não precisa: é buscado sempre que há internet.
 
 ## Configurações e área restrita
 Engrenagem no topo: tema, instalação, backup e Sobre. Em Configurações há o link discreto "Acesso restrito" para administrar agenda e avisos pelo Firebase. Passo a passo: `FIREBASE.md`.
@@ -13,8 +13,11 @@ Engrenagem no topo: tema, instalação, backup e Sobre. Em Configurações há o
 ## Uso offline
 A instalação do service worker baixa tudo de uma vez (Bíblias, hinário, estudo, fontes e ícones, cerca de 9 MB) e só ativa se todos os arquivos chegarem. Se você adicionar ou remover arquivos de `data/`, atualize as listas `SHELL` e `DATA` no `sw.js`. Em Configurações, o botão "Verificar uso offline" confere e baixa o que faltar.
 
+## História do Presbiterianismo
+Capítulos e fontes em `data/historia.js` (aba Estudo > História e governo da Igreja). Para corrigir ou ampliar um texto, edite esse arquivo e aumente a versão no `sw.js`.
+
 ## Ícones e instalação
-Os ícones (`icons/`) vêm do logo sem fundo: `icon-192`, `icon-512` e `favicon` são transparentes; `icon-maskable-512` e `apple-touch-icon` têm fundo branco (o Android recorta em círculo ou quadrado, e o iPhone preenche transparência com preto). O botão de download no topo leva ao cartão "Aplicativo" em Configurações e some quando o app já está instalado.
+Os ícones (`icons/`) usam a arte do logo com fundo azul: `icon-192`, `icon-512` e `apple-touch-icon` mostram a imagem inteira; `icon-maskable-512` tem o logo reduzido dentro da zona segura, para o Android recortar em círculo ou quadrado sem cortar o desenho. `favicon.png` e `logo-mark.png` (cabeçalho) continuam transparentes. O botão de download no topo leva ao cartão "Aplicativo" em Configurações e some quando o app já está instalado.
 
 ## Agenda e avisos: três jeitos
 1. **Google Planilhas** (mais fácil): `PLANILHA.md` e `modelo-agenda.csv`. Cole o link publicado em `sheet:` no `index.html`.

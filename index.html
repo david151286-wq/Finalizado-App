@@ -188,7 +188,7 @@ nav a[aria-current]{position:relative}nav a[aria-current]::before{content:"";pos
   <p class="lead">Conheça a herança da fé reformada.</p>
   <h2>Símbolos de Fé</h2>
   <div class="card" id="elist"></div>
-  <h2>Governo da Igreja</h2>
+  <h2>História e governo da Igreja</h2>
   <div class="card" id="elist2"></div></div>
   <div id="ed" hidden></div>
 </section>
@@ -335,12 +335,12 @@ async function hymn(p){
 
 
 // Estudo: Confissão de Fé e Catecismos de Westminster
-const DOCS={conf:["Confissão de Fé de Westminster","confissao","35 capítulos","Texto transcrito automaticamente do PDF; em caso de dúvida, confira o original."],maior:["Catecismo Maior","maior","196 perguntas e respostas","As perguntas 176, 177 e 192 não constam no PDF principal e foram completadas a partir de outra tradução (apostila do Rev. Olivar Alves Pereira)."],breve:["Breve Catecismo","breve","107 perguntas e respostas",""],const:["Constituição da Igreja Presbiteriana do Brasil","constituicao","Preâmbulo, 7 capítulos e 152 artigos","Texto transcrito de uma cópia não oficial; pode não incluir emendas posteriores do Supremo Concílio. Confira a versão vigente com o Conselho ou no site da IPB antes de citar."]};
-$("#elist").innerHTML=Object.entries(DOCS).filter(e=>e[0]!=="const").map(([k,d])=>`<a class="row" href="#estudo/${k}"><span>${d[0]}<br><small>${d[2]}</small></span><span aria-hidden="true">›</span></a>`).join("");
-$("#elist2").innerHTML=`<a class="row" href="#estudo/const"><span>${DOCS.const[0]}<br><small>${DOCS.const[2]}</small></span><span aria-hidden="true">›</span></a>`;
+const DOCS={conf:["Confissão de Fé de Westminster","confissao","35 capítulos","Texto transcrito automaticamente do PDF; em caso de dúvida, confira o original."],maior:["Catecismo Maior","maior","196 perguntas e respostas","As perguntas 176, 177 e 192 não constam no PDF principal e foram completadas a partir de outra tradução (apostila do Rev. Olivar Alves Pereira)."],breve:["Breve Catecismo","breve","107 perguntas e respostas",""],const:["Constituição da Igreja Presbiteriana do Brasil","constituicao","Preâmbulo, 7 capítulos e 152 artigos","Texto transcrito de uma cópia não oficial; pode não incluir emendas posteriores do Supremo Concílio. Confira a versão vigente com o Conselho ou no site da IPB antes de citar."],hist:["História do Presbiterianismo","historia","Da Reforma ao Brasil: pioneiros, pastores e a Constituição","Texto de síntese, elaborado com base nas fontes listadas no último capítulo. Em caso de dúvida sobre datas e nomes, consulte as fontes."]};
+$("#elist").innerHTML=Object.entries(DOCS).filter(e=>!["const","hist"].includes(e[0])).map(([k,d])=>`<a class="row" href="#estudo/${k}"><span>${d[0]}<br><small>${d[2]}</small></span><span aria-hidden="true">›</span></a>`).join("");
+$("#elist2").innerHTML=["hist","const"].map(k=>`<a class="row" href="#estudo/${k}"><span>${DOCS[k][0]}<br><small>${DOCS[k][2]}</small></span><span aria-hidden="true">›</span></a>`).join("");
 const para=t=>esc(t).split("\n").filter(Boolean).map(x=>`<p>${x}</p>`).join("");
 async function study(p){
-  const k=p[1],id=p[2],el=$("#ed"),d=DOCS[k],cf=k==="conf"||k==="const";$("#ehome").hidden=!!k;el.hidden=!k;
+  const k=p[1],id=p[2],el=$("#ed"),d=DOCS[k],cf=k==="conf"||k==="const"||k==="hist";$("#ehome").hidden=!!k;el.hidden=!k;
   if(!k)return;if(!d){location.hash="#estudo";return}
   el.innerHTML='<p class="empty">Carregando…</p>';
   let X;try{X=await load(d[1])}catch(e){fail(el);return}
@@ -352,7 +352,7 @@ async function study(p){
     return}
   const i=+id-1,x=X[i];if(!x){location.hash="#estudo/"+k;return}
   const nav=`<div class="pn">${nb(i-1,"‹ Anterior")}${nb(i+1,"Próximo ›")}</div>`,top=`<div class="tools"><a class="chip" href="#estudo/${k}">Lista</a>${fsb}`;
-  if(cf)el.innerHTML=`<h2 class="rt">${/^[IVX]+$/.test(x.n)?"Capítulo "+x.n+" · ":""}${esc(x.t)}</h2>${top}</div>${x.i?`<p class="note">${esc(x.i)}</p>`:""}<div class="vs">${x.s.map((t,j)=>t.startsWith("§§ ")?`<p class="note"><strong>${esc(t.slice(3))}</strong></p>`:`<div><p>${k==="const"?"":`<sup>${j+1}</sup>`}${esc(t).split("\n\n").join("</p><p>")}</p></div>`).join("")}</div>${nav}`;
+  if(cf)el.innerHTML=`<h2 class="rt">${/^[IVX]+$/.test(x.n)?"Capítulo "+x.n+" · ":""}${esc(x.t)}</h2>${top}</div>${x.i?`<p class="note">${esc(x.i)}</p>`:""}<div class="vs">${x.s.map((t,j)=>t.startsWith("§§ ")?`<p class="note"><strong>${esc(t.slice(3))}</strong></p>`:`<div><p>${k==="const"||k==="hist"?"":`<sup>${j+1}</sup>`}${esc(t).split("\n\n").join("</p><p>")}</p></div>`).join("")}</div>${nav}`;
   else{const num=/^\d+$/.test(x.n);el.innerHTML=`<h2 class="rt">${num?"Pergunta "+x.n:esc(x.q)}</h2>${top}<button class="chip" id="cc">Copiar</button></div>${num?`<p class="q">${esc(x.q)}</p>`:""}<div class="lyr">${esc(x.a)}</div>${x.x?`<p class="note">Texto de outra tradução (apostila do Rev. Olivar Alves Pereira).</p>`:""}${x.r?`<p class="note">Referências: ${esc(x.r)}</p>`:""}${nav}`;$("#cc").onclick=()=>copy((num?x.n+". "+x.q+"\n":x.q+"\n")+x.a)}
   scrollTo(0,0)}
 
