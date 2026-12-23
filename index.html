@@ -134,13 +134,14 @@ nav a[aria-current]{position:relative}nav a[aria-current]::before{content:"";pos
 :focus-visible{outline:2px solid var(--pine);outline-offset:2px;border-radius:6px}
 #vdia .card{margin-top:12px}a.vd{display:block;color:inherit;text-decoration:none;border-left:4px solid var(--gold)}.vd p{margin:6px 0 8px;font:italic calc(var(--fs,18)*1px)/1.55 Georgia,serif}.vd small{color:var(--muted);font-weight:600}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#instgo{opacity:.8}.pulse{animation:pulse 1.6s ease 1}@keyframes pulse{40%{box-shadow:0 0 0 6px var(--pine-soft)}}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
   <div class="brand"><img class="mark" src="icons/logo-mark.png" alt="Logo da PIPQ" width="42" height="42"><div><strong>Primeira Igreja Presbiteriana</strong><small>Queimados · RJ</small></div></div>
-  <div style="display:flex;gap:6px"><button class="ib" id="gear" aria-label="Configurações"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button><button class="ib" id="theme" aria-label="Alternar tema claro e escuro"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></svg></button></div>
+  <div style="display:flex;gap:6px"><button class="ib" id="instgo" aria-label="Instalar o app" title="Instalar o app" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button><button class="ib" id="gear" aria-label="Configurações"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button><button class="ib" id="theme" aria-label="Alternar tema claro e escuro"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></svg></button></div>
 </header>
 <noscript><p style="padding:24px">Ative o JavaScript para usar o app.</p></noscript>
 <main>
@@ -208,7 +209,7 @@ nav a[aria-current]{position:relative}nav a[aria-current]::before{content:"";pos
   <h2>Aparência</h2><div class="card"><button class="chip" data-th="">Automático</button> <button class="chip" data-th="light">Claro</button> <button class="chip" data-th="dark">Escuro</button></div>
   <h2>Cor do aplicativo</h2><div class="card"><button class="chip" data-cc="">Azul</button> <button class="chip" data-cc="verde">Verde</button> <button class="chip" data-cc="preto">Preto</button></div>
   <h2>Tamanho da letra</h2><div class="card"><button class="chip" data-fs="-2" aria-label="Diminuir letra">A−</button> <button class="chip" data-fs="2" aria-label="Aumentar letra">A+</button> <button class="chip" id="fs0">Padrão</button><p style="margin:12px 0 0;font:calc(var(--fs,18)*1px)/1.6 Georgia,serif">Exemplo de texto de leitura.</p><p class="note" style="margin:8px 0 0">Vale para a Bíblia, o Hinário e o Estudo.</p></div>
-  <h2>Aplicativo</h2><div class="card"><p class="note" id="off" style="margin:0 0 10px">Para usar sem internet, abra o site uma vez conectado. No iPhone: Compartilhar › Adicionar à Tela de Início.</p><button class="chip" id="offgo" style="margin-bottom:10px">Verificar uso offline</button><br><button class="act" id="inst" hidden>Instalar no celular</button></div>
+  <h2 id="appsec">Aplicativo</h2><div class="card"><p class="note" id="off" style="margin:0 0 10px">Para usar sem internet, abra o site uma vez conectado. No iPhone: Compartilhar › Adicionar à Tela de Início.</p><button class="chip" id="offgo" style="margin-bottom:10px">Verificar uso offline</button><br><button class="act" id="inst" hidden>Instalar no celular</button></div>
   <h2>Backup</h2><div class="card"><p class="note" style="margin:0 0 10px">Guarde seus favoritos, marcadores e preferências ao trocar de celular.</p><button class="act" id="bk">Copiar backup</button><textarea id="bkt" rows="3" style="width:100%;margin-top:8px" placeholder="Cole aqui um backup para restaurar" aria-label="Backup"></textarea><button class="act" id="bkr" style="margin-top:8px">Restaurar backup</button></div>
   <h2>Sobre</h2><div class="card"><p style="margin:0">Este aplicativo foi idealizado por: <strong>PV produções</strong>.</p></div>
   <p style="text-align:center;margin:32px 0 8px"><a href="#admin" class="note" style="font-size:12px;opacity:.5">Acesso restrito</a></p>
@@ -239,6 +240,7 @@ const C={
   whatsapp:"552126651760",tel:"(21) 2665-1760",youtube:"https://www.youtube.com/@pipqueimados",maps:"https://maps.app.goo.gl/JsT5JFqkQQJJhv1FA",
   pix:"30.239.735/0001-33",pixcopia:"30239735000133",pixinfo:"Chave CNPJ · Itaú Unibanco S.A.",
   fb:{apiKey:"",projectId:""}, // Firebase: veja FIREBASE.md
+  sheet:"", // Google Planilhas (link CSV publicado): veja PLANILHA.md
 
   endereco:"Av. Dr. Pedro Jorge, 95 — Parque, Queimados — RJ, 26383-060",
   horarios:[["Domingo 09:00","Culto Matutino"],["Após o culto","Escola Bíblica Dominical"],["Domingo 19:00","Culto Noturno"],["Terça 20:00","Culto de Oração"],["Quinta 20:00","Estudo Bíblico"]]
@@ -368,12 +370,16 @@ $("#bkr").onclick=()=>{try{const o=JSON.parse($("#bkt").value);BK.forEach(k=>{if
 
 // ===== Firebase (REST, sem SDK) e área restrita =====
 const FB=C.fb||{},fbOn=!!(FB.apiKey&&FB.projectId),FS=`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/igreja/conteudo`;
+// ===== Google Planilhas (CSV publicado) =====
+const csv=t=>{const R=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===","){r.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;r.push(f);R.push(r);r=[];f=""}else f+=c}if(f||r.length){r.push(f);R.push(r)}return R};
+const sheetG=R=>{const nm=s=>(s||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""),h=(R[0]||[]).map(nm),ix=n=>h.indexOf(n),g={agenda:[],avisos:[]};
+  R.slice(1).forEach(r=>{const v=n=>(r[ix(n)]||"").trim(),tp=nm(v("tipo")),o={data:v("data"),titulo:v("titulo"),texto:v("texto")};if(!o.titulo&&!o.texto)return;if(tp.startsWith("avis"))g.avisos.push(o);else g.agenda.push({data:o.data,titulo:o.titulo})});return g};
 const cached=()=>{try{return JSON.parse(store.get("pipq-igreja"))}catch(e){return null}};
 (async()=>{
   let g=cached();
   if(!g)try{g=await load("igreja")}catch(e){}
   if(g)showG(g);else $("#agenda").innerHTML='<p class="note" style="margin:0">Agenda indisponível.</p>';
-  if(fbOn)try{const r=await fetch(FS+"?key="+FB.apiKey);if(r.ok){const n=JSON.parse((await r.json()).fields.json.stringValue);store.set("pipq-igreja",JSON.stringify(n));showG(n)}}catch(e){}
+  if(C.sheet)try{const r=await fetch(C.sheet,{cache:"no-store"});if(r.ok){const n=sheetG(csv(await r.text()));store.set("pipq-igreja",JSON.stringify(n));showG(n)}}catch(e){}else if(fbOn)try{const r=await fetch(FS+"?key="+FB.apiKey);if(r.ok){const n=JSON.parse((await r.json()).fields.json.stringValue);store.set("pipq-igreja",JSON.stringify(n));showG(n)}}catch(e){}
 })();
 let tok=null,W={agenda:[],avisos:[]};
 const ea=v=>esc(v||"").replace(/"/g,"&quot;");
@@ -393,6 +399,9 @@ $$("[data-cc]").forEach(b=>b.onclick=()=>{const v=b.dataset.cc;if(v)root.dataset
 $("#fs0").onclick=()=>{store.set("pipq-fs",18);root.style.setProperty("--fs",18)};
 ["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
 $("#gear").onclick=()=>{location.hash="config"};
+const isApp=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+$("#instgo").hidden=isApp;addEventListener("appinstalled",()=>{$("#instgo").hidden=true});
+$("#instgo").onclick=()=>{location.hash="config";setTimeout(()=>{const h=$("#appsec");h.scrollIntoView({behavior:"smooth",block:"center"});const c=h.nextElementSibling;c.classList.add("pulse");setTimeout(()=>c.classList.remove("pulse"),1800)},150)};
 $$("[data-th]").forEach(b=>b.onclick=()=>{const v=b.dataset.th;if(v)root.dataset.theme=v;else delete root.dataset.theme;store.set("pipq-theme",v);meta()});
 
 // ===== Menu do versículo =====
